@@ -1,0 +1,4 @@
+node_modules/
+dist/
+widget.zip
+widget.zip.sha256

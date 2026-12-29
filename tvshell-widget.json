@@ -1,0 +1,25 @@
+{
+  "id": "io.github.your-name.weather",
+  "name": "Weather",
+  "version": "0.1.0",
+  "description": "Current temperature from Open-Meteo (no API key needed).",
+  "author": "Your Name",
+  "homepage": "https://github.com/your-name/tvshell-widget-weather",
+  "entry": "dist/index.js",
+  "sizes": [{ "w": 6, "h": 3 }, { "w": 4, "h": 3 }],
+  "interactive": false,
+  "minRefreshSeconds": 600,
+  "permissions": {
+    "hosts": ["api.open-meteo.com"]
+  },
+  "settings": {
+    "type": "object",
+    "required": ["latitude", "longitude"],
+    "properties": {
+      "place": { "type": "string", "title": "Place name", "default": "Cape Town" },
+      "latitude": { "type": "number", "title": "Latitude", "default": -33.92, "minimum": -90, "maximum": 90 },
+      "longitude": { "type": "number", "title": "Longitude", "default": 18.42, "minimum": -180, "maximum": 180 },
+      "units": { "type": "string", "title": "Units", "enum": ["celsius", "fahrenheit"], "default": "celsius" }
+    }
+  }
+}
