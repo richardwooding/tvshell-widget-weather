@@ -1,5 +1,5 @@
 # Push a tag like v0.1.0 to publish a release tvshell can install with
-# "your-name/tvshell-widget-weather@v0.1.0".
+# "richardwooding/tvshell-widget-weather@v0.1.0".
 name: release
 on:
   push:

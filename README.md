@@ -1,17 +1,30 @@
-# tvshell widget template
+# tvshell weather widget
 
-A starting point for a [tvshell](https://github.com/richardwooding/tvshell)
-widget that lives in its own repository. This one shows the current
-temperature from Open-Meteo.
+Current temperature for one place, for the [tvshell](https://github.com/richardwooding/tvshell)
+TV home screen. Data from [Open-Meteo](https://open-meteo.com/); no API key needed.
 
-1. Use this repo as a template. Change `id`, `name`, `author` and `homepage`
-   in `tvshell-widget.json`.
-2. Edit `src/index.ts`. Add every host you fetch from to `permissions.hosts`.
-3. Run `npm run pack` to build `widget.zip` and `widget.zip.sha256` locally.
-4. Bump `version` in `tvshell-widget.json`, then tag and push it (`v0.1.0`).
-   The release workflow publishes both files.
-5. On the TV's admin page (`http://tvshell.local/admin/`), go to
-   **Widgets** and install `your-name/your-repo@v0.1.0`.
+## Install
 
-See [docs/widgets.md](https://github.com/richardwooding/tvshell/blob/main/docs/widgets.md)
+On the TV's admin page (`http://tvshell.local/admin/`), go to **Widgets** and
+install:
+
+```
+richardwooding/tvshell-widget-weather
+```
+
+Add `@v0.1.0` to pin a version. Then add it to the layout and set the place in
+its settings: name, latitude and longitude (default: Cape Town), and Celsius
+or Fahrenheit.
+
+## Develop
+
+`npm install`, then `npm run pack` builds `widget.zip` and its checksum.
+Releases are published by pushing a tag that matches `version` in
+`tvshell-widget.json` (for example `v0.1.1`).
+
+This repo started from
+[tvshell-widget-template](https://github.com/richardwooding/tvshell-widget-template);
+see [docs/widgets.md](https://github.com/richardwooding/tvshell/blob/main/docs/widgets.md)
 for the manifest reference and the sandbox rules.
+
+MIT licence.
