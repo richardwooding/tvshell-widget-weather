@@ -1,7 +1,7 @@
 {
   "id": "io.github.richardwooding.weather",
   "name": "Weather",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Current temperature from Open-Meteo (no API key needed).",
   "author": "Richard Wooding",
   "homepage": "https://github.com/richardwooding/tvshell-widget-weather",

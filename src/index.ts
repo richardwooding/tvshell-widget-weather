@@ -10,10 +10,12 @@ interface Settings {
 export default defineWidget({
   mount(root, ctx) {
     root.innerHTML = `
-      <div style="height:100%;display:flex;flex-direction:column;justify-content:center;padding:1.2vw">
-        <div class="place" style="font-size:1.4vw;opacity:.8"></div>
-        <div class="temp" style="font-size:4vw;font-weight:300"></div>
+      <div style="box-sizing:border-box;height:100%;display:flex;flex-direction:column;justify-content:center;padding:6vh 6vw">
+        <div class="place" style="font-size:min(16vh,12vw);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+        <div class="temp" style="font-size:min(48vh,36vw);font-weight:300;line-height:1"></div>
       </div>`;
+    // vw and vh are the widget's own frame here, not the screen: text
+    // scales with the widget's size on the layout.
     const place = root.querySelector<HTMLElement>(".place")!;
     const temp = root.querySelector<HTMLElement>(".temp")!;
     let timer = 0;
