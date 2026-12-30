@@ -1,8 +1,8 @@
 {
   "id": "io.github.richardwooding.weather",
   "name": "Weather",
-  "version": "0.1.1",
-  "description": "Current temperature from Open-Meteo (no API key needed).",
+  "version": "0.2.0",
+  "description": "Current temperature and conditions from Open-Meteo (no API key needed).",
   "author": "Richard Wooding",
   "homepage": "https://github.com/richardwooding/tvshell-widget-weather",
   "entry": "dist/index.js",
@@ -10,15 +10,31 @@
   "interactive": false,
   "minRefreshSeconds": 600,
   "permissions": {
-    "hosts": ["api.open-meteo.com"]
+    "hosts": ["api.open-meteo.com", "geocoding-api.open-meteo.com"]
   },
   "settings": {
     "type": "object",
-    "required": ["latitude", "longitude"],
     "properties": {
-      "place": { "type": "string", "title": "Place name", "default": "Cape Town" },
-      "latitude": { "type": "number", "title": "Latitude", "default": -33.92, "minimum": -90, "maximum": 90 },
-      "longitude": { "type": "number", "title": "Longitude", "default": 18.42, "minimum": -180, "maximum": 180 },
+      "place": {
+        "type": "string",
+        "title": "Place name",
+        "description": "Town or city to show, looked up by name (for example \"Cape Town\").",
+        "default": "Cape Town"
+      },
+      "latitude": {
+        "type": "number",
+        "title": "Latitude (optional)",
+        "description": "Set both latitude and longitude to use exact coordinates instead of searching for the place.",
+        "minimum": -90,
+        "maximum": 90
+      },
+      "longitude": {
+        "type": "number",
+        "title": "Longitude (optional)",
+        "description": "Set both latitude and longitude to use exact coordinates instead of searching for the place.",
+        "minimum": -180,
+        "maximum": 180
+      },
       "units": { "type": "string", "title": "Units", "enum": ["celsius", "fahrenheit"], "default": "celsius" }
     }
   }

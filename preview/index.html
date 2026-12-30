@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  Preview: npm run build, then serve the repo root (for example
+  `python3 -m http.server 8000`) and open http://localhost:8000/preview/.
+  Mounts the built widget at each manifest size, on a card like the shell's,
+  with canned Open-Meteo answers for a range of conditions.
+-->
+<html><head><meta charset="utf-8"><title>Weather widget preview</title>
+<style>
+  :root{color-scheme:dark;--tv-text:#fff;--tv-muted:rgb(255 255 255 / 68%);--tv-accent:#4da3ff;
+    --tv-font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+  body{margin:0;padding:24px;background:linear-gradient(135deg,#1d2b3a,#3a2340);font-family:var(--tv-font);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(var(--cols),max-content);gap:16px;align-items:start}
+  .label{font:12px monospace;opacity:.6;margin-bottom:4px}
+  .card{background:rgb(10 12 20 / 55%);border-radius:14px;overflow:hidden}
+  .frame{container-type:size;--tv-gap:4cqmin;height:100%;width:100%;overflow:hidden}
+</style></head>
+<body><div class="grid" id="grid"></div>
+<script type="module">
+import widget from "../dist/index.js";
+const manifest = await (await fetch("../tvshell-widget.json")).json();
+const cell = { w: 1360 / 24, h: 768 / 14 };
+const states = [
+  { label: "clear day", place: "Cape Town", t: 23.4, code: 0, day: 1 },
+  { label: "partly, night", place: "Cape Town", t: 16.2, code: 2, day: 0 },
+  { label: "cloudy", place: "London", t: 7, code: 3, day: 1 },
+  { label: "fog", place: "San Francisco", t: 12, code: 45, day: 1 },
+  { label: "drizzle", place: "Dublin", t: 9, code: 53, day: 1 },
+  { label: "rain", place: "Mumbai", t: 28, code: 63, day: 1 },
+  { label: "snow", place: "Reykjavík", t: -12, code: 73, day: 0 },
+  { label: "thunder", place: "Llanfairpwllgwyngyll-gogerychwyrndrobwll", t: 31, code: 95, day: 1 },
+  { label: "fahrenheit", place: "Phoenix", t: 104, code: 1, day: 1 },
+  { label: "not found", place: "Atlantis on the Moon", notFound: true },
+];
+const grid = document.getElementById("grid");
+grid.style.setProperty("--cols", manifest.sizes.length);
+for (const st of states) {
+  for (const size of manifest.sizes) {
+    const wrap = document.createElement("div");
+    const label = document.createElement("div");
+    label.className = "label";
+    label.textContent = `${size.w}×${size.h} · ${st.label}`;
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.width = `${Math.round(size.w * cell.w)}px`;
+    card.style.height = `${Math.round(size.h * cell.h)}px`;
+    const frame = document.createElement("div");
+    frame.className = "frame";
+    card.append(frame);
+    wrap.append(label, card);
+    grid.append(wrap);
+    const json = (o) => new Response(JSON.stringify(o));
+    const ctx = {
+      settings: st.notFound ? { place: st.place } : { place: st.place, latitude: 1, longitude: 2 },
+      size, theme: {}, interactive: false,
+      fetch: async (url) => url.includes("geocoding")
+        ? json({ generationtime_ms: 0.1 })
+        : json({ current: { temperature_2m: st.t, weather_code: st.code, is_day: st.day } }),
+      onSettings: () => () => {}, onSize: () => () => {}, onFocus: () => () => {},
+      onEnter: () => () => {}, onExit: () => () => {}, onKey: () => () => {},
+      onVisibility: () => () => {}, exit() {}, asset: (p) => p,
+    };
+    widget.mount(frame, ctx);
+  }
+}
+</script></body></html>
